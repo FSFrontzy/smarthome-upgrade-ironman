@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS CONTROL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #000; color: #ffcc00; font-family: 'Orbitron', sans-serif; margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; cursor: pointer; }
+        #overlay h1 { border: 2px solid #ffcc00; padding: 20px; text-shadow: 0 0 10px #ffcc00; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+        .sidebar { width: 220px; border-right: 2px solid #e60202eb; display: flex; flex-direction: column; align-items: center; padding-top: 40px; background: radial-gradient(circle at center, #1a0000, #000); }
+        .circular-display { width: 140px; height: 140px; border-radius: 50%; border: 3px solid #ffcc00; box-shadow: 0 0 25px #ffcc00; overflow: hidden; margin-bottom: 20px; }
+        .circular-display img { width: 100%; height: 100%; object-fit: cover; }
+        .main-content { flex: 1; padding: 50px; background: linear-gradient(to right, #0a0a0a, #000); }
+        h1 { border-bottom: 2px solid #ff0000; display: inline-block; padding-bottom: 10px; margin-bottom: 40px; text-shadow: 0 0 10px #ff0000; }
+        .control-row { display: flex; justify-content: space-between; align-items: center; border: 1px solid #ffcc00; padding: 30px 40px; margin-bottom: 20px; background: rgba(255, 204, 0, 0.05); }
+        .off-button { border: 2px solid #ffcc00; color: #ffcc00; background: transparent; padding: 15px 40px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: bold; font-size: 18px; transition: 0.4s; }
+        .off-button.active { background: #ffcc00; color: #000; box-shadow: 0 0 15px #ffcc00; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startSystem()">
+        <h1>INITIALIZE SYSTEM</h1>
+    </div>
+
+    <div class="sidebar">
+        <div class="circular-display">
+            <img src="S5fed4b08feaa4ad8a9e2f4ccc538c914J.jpg" alt="Jarvis">
+        </div>
+        <div style="font-size: 14px; letter-spacing: 2px;">SYSTEM ONLINE</div>
+    </div>
+
+    <div class="main-content">
+        <h1>COMMAND CENTER</h1>
+        <div class="control-row">
+            <span>LIVING ROOM</span>
+            <button class="off-button" onclick="toggle(this, 'Living Room')">OFF</button>
+        </div>
+        <div class="control-row">
+            <span>KITCHEN</span>
+            <button class="off-button" onclick="toggle(this, 'Kitchen')">OFF</button>
+        </div>
+        <div class="control-row">
+             <span>BEDROOM</span>
+            <button class="off-button" onclick="toggle(this, 'Bedroom')">OFF</button>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันสั่งให้พูด
+        function speak(text) {
+            window.speechSynthesis.cancel(); // ยกเลิกคิวเสียงเก่าก่อนพูดใหม่
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-GB';
+            utterance.pitch = 0.6;
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ฟังก์ชันเริ่มระบบและเตรียม Voice
+        function startSystem() {
+            // ปิดหน้าจอทับ
+            document.getElementById('overlay').style.display = 'none';
+            
+            // สั่งให้พูดทันทีที่กดเพื่อยืนยันสิทธิ์
+            speak("System online, sir. Ready for commands.");
+        }
+
+        function toggle(btn, room) {
+            if (btn.innerText === "OFF") {
+                btn.innerText = "ON";
+                btn.classList.add("active");
+                speak("Powering on " + room + ", sir.");
+            } else {
+                btn.innerText = "OFF";
+                btn.classList.remove("active");
+                speak("Powering off " + room + ".");
+            }
+        }
+    </script>
+</body>
+</html>
